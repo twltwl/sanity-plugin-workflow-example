@@ -2,12 +2,8 @@
 import {DragHandleIcon} from '@sanity/icons'
 import {Box, Card, CardTone, Flex, Stack, useTheme} from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {
-  SchemaType,
-  useSchema,
-  ValidationStatus as ValidationStatusType,
-} from 'sanity'
-import {Preview} from 'sanity'
+import {SchemaType, useSchema} from 'sanity'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {SanityDocumentWithMetadata, State, User} from '../../types'
 import UserDisplay from '../UserDisplay'
@@ -15,7 +11,7 @@ import CompleteButton from './CompleteButton'
 import {DraftStatus} from './core/DraftStatus'
 import {PublishedStatus} from './core/PublishedStatus'
 import EditButton from './EditButton'
-import Validate from './Validate'
+import Validate, {ValidationStatus as ValidationStatusType} from './Validate'
 import {ValidationStatus} from './ValidationStatus'
 
 type DocumentCardProps = {
@@ -122,7 +118,7 @@ export function DocumentCard(props: DocumentCardProps) {
     <>
       {state?.requireValidation ? (
         <Validate
-          documentId={documentId}
+          documentId={item._id}
           type={item._type}
           onChange={handleValidation}
         />

@@ -1,5 +1,6 @@
 import {Flex, Card, Spinner} from '@sanity/ui'
-import {Preview, SanityDocument, StringInputProps, useSchema} from 'sanity'
+import {SanityDocument, StringInputProps, useSchema} from 'sanity'
+import {Preview} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useListeningQuery, Feedback} from 'sanity-plugin-utils'
 
 import EditButton from './EditButton'

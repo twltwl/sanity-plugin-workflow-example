@@ -1,5 +1,8 @@
 import {useEffect} from 'react'
-import {useValidationStatus, ValidationStatus} from 'sanity'
+import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+
+// Studio v7 no longer exports this type
+export type ValidationStatus = ReturnType<typeof useValidationStatus>
 
 type ValidateProps = {
   documentId: string

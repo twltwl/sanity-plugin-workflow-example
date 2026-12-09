@@ -1,7 +1,8 @@
 import {ArrowLeftIcon, ArrowRightIcon} from '@sanity/icons'
 import {useToast} from '@sanity/ui'
-import {useCurrentUser, useValidationStatus} from 'sanity'
+import {useCurrentUser} from 'sanity'
 import {DocumentActionProps, useClient} from 'sanity'
+import {useValidationStatus} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useWorkflowContext} from '../components/WorkflowContext'
 import {API_VERSION} from '../constants'
@@ -10,7 +11,7 @@ import {State} from '../types'
 
 // eslint-disable-next-line complexity
 export function UpdateWorkflow(props: DocumentActionProps, actionState: State) {
-  const {id, type} = props
+  const {id, type, draft, published, version} = props
 
   const user = useCurrentUser()
   const client = useClient({apiVersion: API_VERSION})
@@ -22,7 +23,12 @@ export function UpdateWorkflow(props: DocumentActionProps, actionState: State) {
   const {assignees = []} = metadata ?? {}
 
   // TODO: Shouldn't the document action props contain this?
-  const {validation, isValidating} = useValidationStatus(id, type)
+  // The id picks which variant is validated: pass the one being edited
+  const {validation, isValidating} = useValidationStatus(
+    (version ?? draft ?? published)?._id ?? id,
+    type,
+    {listener: 'document'}
+  )
   const hasValidationErrors =
     currentState?.requireValidation &&
     !isValidating &&
